@@ -58,7 +58,7 @@ iframe{border:0;background:#fff;height:100%;width:100%;transition:width .2s}
 <div id="login">
   <h1>لوحة تحكم دارك</h1>
   <p class="hint">سجّل دخول بحساب الأدمن.</p>
-  <label>الإيميل</label><input id="lEmail" type="email" autocomplete="username">
+  <label>الإيميل</label><input id="lEmail" type="email" autocomplete="username" value="fivel64911@kosave.com">
   <label>الباسورد</label><input id="lPass" type="password" autocomplete="current-password">
   <p id="lErr" class="hint" style="color:var(--bad)"></p>
   <button class="btn" style="width:100%" id="lBtn">دخول</button>
@@ -109,7 +109,7 @@ function toast(m, bad) { var t = $('toast'); t.textContent = m; t.style.borderCo
 $('lBtn').onclick = async function () {
   $('lErr').textContent = '';
   var r = await sb.auth.signInWithPassword({ email: $('lEmail').value.trim(), password: $('lPass').value });
-  if (r.error) { $('lErr').textContent = 'بيانات الدخول غلط'; return; }
+  if (r.error) { $('lErr').textContent = 'فشل الدخول: ' + r.error.message; return; }
   boot();
 };
 $('lPass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('lBtn').click(); });
